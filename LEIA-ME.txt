@@ -1,0 +1,62 @@
+TZ VIAGENS · DANILO AZEVEDO — SITE DE PACOTES FECHADOS (5 PÁGINAS)
+==================================================================
+
+ESTRUTURA E LINKS PARA ANÚNCIOS
+https://mk6-corporation.github.io/tzviagensdanilo/ -> página inicial com os 4 destinos (vitrine)
+https://mk6-corporation.github.io/tzviagensdanilo/porto-de-galinhas.html -> página do pacote Porto de Galinhas (com formulário)
+https://mk6-corporation.github.io/tzviagensdanilo/porto-seguro.html -> página do pacote Porto Seguro
+https://mk6-corporation.github.io/tzviagensdanilo/rota-das-emocoes.html -> página do pacote Rota das Emoções
+https://mk6-corporation.github.io/tzviagensdanilo/turquia.html -> página do pacote Lendas da Turquia
+Dica: em cada campanha da Meta, aponte o anúncio direto para a página do destino (com UTMs).
+
+COMO SUBIR NO GITHUB PAGES (repositório MK6-Corporation/tzviagensdanilo)
+1. Apague os arquivos antigos do repositório (a versão de 1 página só) ou envie por cima.
+2. Add file > Upload files: arraste TODO o conteúdo desta pasta (index.html na raiz).
+3. Settings > Pages > Deploy from a branch > main / (root) > Save.
+4. Se um dia trocar de endereço (domínio próprio), as tags og:image/og:url/canonical
+   dos 5 .html apontam para https://mk6-corporation.github.io/tzviagensdanilo/ e precisam ser atualizadas.
+
+O QUE VOCÊ PRECISA TROCAR
+[ ] assets/js/pixel.js  -> PIXEL_ID = 'SEU_PIXEL_ID' (ID numérico do Pixel). Enquanto não trocar, os eventos só aparecem no console.
+[ ] politica-de-privacidade.html -> revisar o texto modelo
+[ ] Vídeos: Porto de Galinhas, Porto Seguro, Rota das Emoções e Turquia usam os vídeos enviados pelo cliente (assets/video).
+      Para trocar um vídeo, mantenha o mesmo nome, MP4 H.264, vertical 9:16, sem áudio e com até ~3 MB.
+      A capa (imagem mostrada antes do vídeo carregar) fica em assets/img/poster-*.webp.
+[ ] Logo: a marca "tz VIAGENS" foi recriada em texto no CSS. Se tiver o logo em SVG/PNG, dá pra trocar no .logo.
+[ ] (Opcional) Google Sheets: veja abaixo.
+
+FORMULÁRIO (UM POR PACOTE, 3 ETAPAS)
+Etapa 1: quem vai viajar, sai de São Paulo?
+Etapa 2: as datas funcionam, o valor cabe no planejamento, quando quer reservar, forma de pagamento
+Etapa 3: nome, WhatsApp, e-mail (opcional) e consentimento LGPD
+Ao enviar, abre um pop-up de confirmação na própria página e o WhatsApp do Danilo (5511978485168) com as respostas já escritas
+(celular: abre o app após ~2 s; computador: abre na hora em nova aba, com botão de reserva se o navegador bloquear).
+Cada resposta vale pontos, e o lead recebe uma temperatura: QUENTE (13+), MORNO (9-12) ou FRIO.
+A temperatura vai só para a planilha, nunca aparece na mensagem do cliente.
+
+GOOGLE SHEETS (OPCIONAL)
+1. Crie uma planilha > Extensões > Apps Script > cole o conteúdo de apps-script.gs > Salvar.
+2. Implantar > Nova implantação > Tipo "App da Web" > Executar como: Eu > Quem pode acessar: Qualquer pessoa > Implantar.
+3. Copie a URL /exec e cole em assets/js/main.js, na constante APPS_SCRIPT_URL.
+A aba "Leads" é criada sozinha (data/hora, pacote, respostas, temperatura, UTMs, fbclid, página). Leads quentes ficam destacados.
+
+EVENTOS DO META PIXEL
+PageView ............ ao carregar qualquer página (pixel.js)
+ViewContent ......... ao abrir a página de um destino (1x por página). Envia content_name, value e BRL
+InitiateCheckout .... no primeiro toque em um formulário. Envia content_name, value e BRL
+VÍDEOS: o vídeo do topo toca na hora. Os outros só carregam quando chegam perto da tela e pausam fora dela,
+para economizar dados no celular. Quem ativou "reduzir movimento" no aparelho vê só a imagem de capa.
+Contact ............. no clique em qualquer botão de WhatsApp direto (flutuante, hero, serviços, rodapé)
+INSTAGRAM: depoimentos tocam como stories dentro de um celular (6 s cada; toque nas laterais para trocar, segure para pausar). Para trocar/adicionar stories, substitua as imagens depoimento-*.webp em assets/img.
+Lead ................ no envio do formulário (antes de abrir o pop-up e o WhatsApp). Envia content_name, value, BRL e lead_temperature (QUENTE/MORNO/FRIO)
+Para otimizar campanhas, use "Lead" como evento de conversão.
+
+UTMs: utm_source, utm_medium, utm_campaign, utm_content, utm_term e fbclid são capturados da URL e vão para a planilha.
+
+PREÇOS (cheios, dos orçamentos de 02/12/2026, para 2 adultos, com taxas)
+Turquia: valor convertido pelo câmbio de R$ 5,72 (02/12/2026); muda com o câmbio do dia do pagamento.
+Porto de Galinhas  05–12 mar 2027  R$ 6.780,53
+Porto Seguro       08–15 mar 2027  R$ 6.064,47
+Rota das Emoções   02–12 ago 2027  R$ 22.772,29
+Turquia            05–16 mai 2027  R$ 44.377,28
+Quando os valores ou as datas mudarem, me peça a atualização: cada preço aparece na página do destino e no card da página inicial e das outras páginas.
